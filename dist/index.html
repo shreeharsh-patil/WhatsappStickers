@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Turn selfies into punchy chat stickers. Make a solo reaction or a two-person meme and export it for WhatsApp."><meta name="theme-color" content="#201d18"><title>Sticker Cartel — Make the group chat laugh</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./studio.mjs"></script></head>
+<body>
+<header class="top"><a class="brand" href="./"><img src="./mark.svg" alt="">STICKER CARTEL<span> / STUDIO</span></a><nav aria-label="Site"><a href="#studio">Studio</a><a href="#pack">My pack <span id="count">0</span></a><a href="#help">WhatsApp guide</a></nav></header>
+<main>
+<section class="hero"><div><p class="eyebrow"><span></span> THE GROUP CHAT PRINT SHOP</p><h1>Your face.<br><em>The punchline.</em></h1><p>Turn a selfie into a reaction, or put two friends in a completely ridiculous argument.</p></div><div class="hero-art" aria-hidden="true"><img src="./mascot.svg" alt=""><span>HANSI<br>PENDING.</span></div></section>
+<section class="studio" id="studio" aria-labelledby="studio-title"><div class="section-head"><h2 id="studio-title">Sticker studio</h2><span>Canvas / 512 × 512</span></div>
+<div class="workspace">
+<form id="editor" autocomplete="off">
+<div class="control-title"><h3>Photos</h3><button type="button" id="example" class="link">Try example</button></div>
+<div class="seg" role="group" aria-label="Layout"><button type="button" data-mode="solo" aria-pressed="true">Solo reaction</button><button type="button" data-mode="duo" aria-pressed="false">Two-person meme</button></div>
+<label class="drop" id="drop1"><strong>Choose or drop a photo</strong><small>PNG, JPG, WebP · up to 12 MB</small><input type="file" id="photo1" accept="image/png,image/jpeg,image/webp"></label>
+<label class="drop" id="drop2" hidden><strong>Choose the second photo</strong><small>PNG, JPG, WebP · up to 12 MB</small><input type="file" id="photo2" accept="image/png,image/jpeg,image/webp"></label>
+<h3>Caption</h3><div class="chips" id="presets" aria-label="Caption ideas"></div>
+<label>First caption<input id="caption1" type="text" maxlength="64" placeholder="Joke samjha. Hansi pending."></label>
+<label id="second-label" hidden>Second caption<input id="caption2" type="text" maxlength="64" placeholder="Pehle pen wapas kar!"></label>
+<div class="row"><label>Cutout<select id="shape"><option value="circle">Round crop</option><option value="photo">Photo crop</option><option value="edge">Remove plain background</option></select></label><label>Ink<select id="ink"><option value="#201d18">Off-black</option><option value="#901e3a">Mulberry</option><option value="#195552">Teal</option><option value="#b43d14">Vermilion</option></select></label></div>
+<div class="row"><label>Zoom <input type="range" id="zoom" min="1" max="2.5" step=".05" value="1"></label><label>Vertical crop <input type="range" id="vertical" min="-100" max="100" value="0"></label></div>
+<details id="ai"><summary>New poses & scenes <span>Gemini</span></summary><p id="availability">Checking availability…</p>
+<label>Describe a scene<textarea id="scene" rows="2" maxlength="400" placeholder="They argue over a charger that’s at 1%. Comic reactions, no contact."></textarea></label>
+<label>Studio access code<input id="code" type="password" maxlength="256" autocomplete="off" placeholder="Provided by your site owner"></label>
+<label class="consent"><input type="checkbox" id="consent"> <span>I have permission to use these photos and send them to Google Gemini to generate this sticker.</span></label>
+<div class="actions"><button id="generate" type="button" disabled>Generate scene</button><button id="cancel" type="button" hidden>Cancel</button><button id="original" type="button" hidden>Use original photos</button></div></details>
+</form>
+<div class="right"><div class="card-head"><strong>Live proof</strong><button class="link" id="toggle" type="button" aria-pressed="false">Dark preview</button></div>
+<div class="checker" id="board"><canvas width="512" height="512" id="preview" aria-label="Live sticker preview"></canvas><p class="empty" id="empty">Your sticker goes here.<br><button type="button" class="link" id="empty-example">Try an example</button></p></div>
+<p role="status" id="status">Add a photo or try the example to start.</p>
+<div class="actions"><button type="button" id="webp" disabled>Download WebP</button><button type="button" id="png" disabled>PNG</button><button type="button" id="save" disabled>Add to pack</button></div>
+<p class="fine">Standard edits stay on your device. Gemini is optional.</p></div></div></section>
+<section id="pack" class="pack"><div class="section-head"><h2>My pack</h2><button type="button" id="zip" disabled>Download ZIP</button></div><p id="pack-empty">Save stickers here, then download them together. The pack stays in this tab until you close or reload it.</p><div id="items" class="items"></div></section>
+<section id="help" class="help"><div class="section-head"><h2>Get it into WhatsApp</h2></div><ol><li>Download the PNG to your phone.</li><li>Open a WhatsApp chat, go to Stickers and choose Create. Select your saved image.</li><li>Send it or add it to a sticker pack in WhatsApp. A ZIP is for downloading together, not importing directly.</li></ol></section></main>
+<footer><strong>STICKER CARTEL</strong><span>Unofficial. Not affiliated with WhatsApp or Google.</span></footer></body></html>
